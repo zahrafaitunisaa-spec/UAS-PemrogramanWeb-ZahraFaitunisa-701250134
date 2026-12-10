@@ -1,7 +1,7 @@
 <?php
+// Sistem Pengelolaan Nilai Mahasiswa - UAS Pemrograman Web 2
 
 namespace App\Http\Controllers;
-
 use App\Models\Nilai;
 use App\Models\Mahasiswa;
 use App\Models\Matkul;
