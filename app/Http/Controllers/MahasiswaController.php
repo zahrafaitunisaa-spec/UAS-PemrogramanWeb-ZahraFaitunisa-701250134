@@ -9,8 +9,8 @@ class MahasiswaController extends Controller
 {
     public function index()
     {
-        $mahasiswa = Mahasiswa::all();
-        return view('mahasiswa.index', compact('mahasiswa'));
+        $mahasiswas = Mahasiswa::all();
+        return view('mahasiswa.index', compact('mahasiswas'));
     }
 
     public function create()
@@ -24,34 +24,46 @@ class MahasiswaController extends Controller
             'nim' => 'required|unique:mahasiswas,nim',
             'nama' => 'required',
             'prodi' => 'required',
-            'angkatan' => 'required',
         ]);
 
-        Mahasiswa::create($request->all());
-        return redirect()->route('mahasiswa.index')->with('success', 'Mahasiswa berhasil ditambah');
+        Mahasiswa::create([
+            'nim' => $request->nim,
+            'nama' => $request->nama,
+            'prodi' => $request->prodi,
+        ]);
+
+        return redirect()->route('mahasiswa.index')->with('success', 'Mahasiswa berhasil ditambahkan!');
     }
 
-    public function edit(Mahasiswa $mahasiswa)
+    public function edit($id)
     {
+        $mahasiswa = Mahasiswa::findOrFail($id);
         return view('mahasiswa.edit', compact('mahasiswa'));
     }
 
-    public function update(Request $request, Mahasiswa $mahasiswa)
+    public function update(Request $request, $id)
     {
         $request->validate([
-            'nim' => 'required',
+            'nim' => 'required|unique:mahasiswas,nim,' . $id,
             'nama' => 'required',
             'prodi' => 'required',
-            'angkatan' => 'required',
         ]);
 
-        $mahasiswa->update($request->all());
-        return redirect()->route('mahasiswa.index')->with('success', 'Mahasiswa berhasil diupdate');
+        $mahasiswa = Mahasiswa::findOrFail($id);
+        $mahasiswa->update([
+            'nim' => $request->nim,
+            'nama' => $request->nama,
+            'prodi' => $request->prodi,
+        ]);
+
+        return redirect()->route('mahasiswa.index')->with('success', 'Mahasiswa berhasil diupdate!');
     }
 
-    public function destroy(Mahasiswa $mahasiswa)
+    public function destroy($id)
     {
+        $mahasiswa = Mahasiswa::findOrFail($id);
         $mahasiswa->delete();
-        return redirect()->route('mahasiswa.index')->with('success', 'Mahasiswa berhasil dihapus');
+
+        return redirect()->route('mahasiswa.index')->with('success', 'Mahasiswa berhasil dihapus!');
     }
 }
